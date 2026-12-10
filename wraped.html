@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Travel Wrapped 2026 — Twój Rok w Podróży</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --spotify-green: #1DB954;
+      --electric-purple: #7D2AE8;
+      --neon-pink: #FF3366;
+      --obsidian: #0D0D0D;
+      --warm-amber: #FF9F1C;
+      --cobalt-blue: #2563EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #09090b 65%, #000000 100%);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #ffffff;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .font-display {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    /* Ramka telefonu na desktopie, pełny ekran na mobile */
+    .phone-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 100vw;
+      background: #0D0D0D;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 640px) {
+      .phone-shell {
+        width: 410px;
+        height: 820px;
+        max-height: 92dvh;
+        border-radius: 38px;
+        box-shadow:
+          0 0 0 10px #1f1f23,
+          0 0 0 12px #3f3f46,
+          0 30px 80px rgba(0, 0, 0, 0.85),
+          0 0 60px rgba(29, 185, 84, 0.18);
+      }
+    }
+
+    /* Animacje wejścia elementów slajdu */
+    @keyframes popScale {
+      0% { opacity: 0; transform: scale(0.75) translateY(18px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUpFade {
+      0% { opacity: 0; transform: translateY(28px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(4deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.85; }
+    }
+
+    .slide.active .anim-pop {
+      animation: popScale 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide.active .anim-up-1 {
+      opacity: 0;
+      animation: slideUpFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+    .slide.active .anim-up-2 {
+      opacity: 0;
+      animation: slideUpFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+    }
+    .slide.active .anim-up-3 {
+      opacity: 0;
+      animation: slideUpFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.34s forwards;
+    }
+    .slide.active .anim-up-4 {
+      opacity: 0;
+      animation: slideUpFade 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.46s forwards;
+    }
+
+    .float-shape {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .pulse-bg {
+      animation: pulseGlow 5s ease-in-out infinite;
+    }
+
+    /* Slajdy */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 68px 22px 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.03);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+    .slide::-webkit-scrollbar {
+      display: none;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      z-index: 10;
+    }
+
+    /* Paski słupkowe wykresu */
+    .bar-fill {
+      width: 0%;
+      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Strefy kliknięcia lewo / prawo */
+    .tap-zone-left {
+      position: absolute;
+      top: 64px;
+      bottom: 85px;
+      left: 0;
+      width: 30%;
+      z-index: 25;
+      cursor: pointer;
+    }
+    .tap-zone-right {
+      position: absolute;
+      top: 64px;
+      bottom: 85px;
+      right: 0;
+      width: 70%;
+      z-index: 25;
+      cursor: pointer;
+    }
+
+    /* Przyciski i sloty zdjęć ponad strefami tap */
+    .interactive-el {
+      position: relative;
+      z-index: 35;
+    }
+
+    /* Tła w stylu Spotify Wrapped */
+    .bg-wrapped-1 {
+      background: linear-gradient(155deg, #0D0D0D 0%, #143622 52%, #1DB954 100%);
+    }
+    .bg-wrapped-2 {
+      background: linear-gradient(160deg, #FF3366 0%, #9b1146 55%, #0D0D0D 100%);
+    }
+    .bg-wrapped-3 {
+      background: linear-gradient(165deg, #0D0D0D 0%, #1e1b4b 60%, #7D2AE8 100%);
+    }
+    .bg-wrapped-4 {
+      background: linear-gradient(155deg, #1DB954 0%, #0e7a34 55%, #0D0D0D 100%);
+    }
+    .bg-wrapped-5 {
+      background: linear-gradient(160deg, #FF9F1C 0%, #b85d00 58%, #0D0D0D 100%);
+    }
+    .bg-wrapped-6 {
+      background: linear-gradient(160deg, #7D2AE8 0%, #43128a 58%, #0D0D0D 100%);
+    }
+    .bg-wrapped-7 {
+      background: linear-gradient(160deg, #2563EB 0%, #123285 58%, #0D0D0D 100%);
+    }
+    .bg-wrapped-8 {
+      background: linear-gradient(160deg, #0D0D0D 0%, #064e3b 55%, #10b981 100%);
+    }
+    .bg-wrapped-9 {
+      background: linear-gradient(160deg, #FF3366 0%, #7D2AE8 62%, #0D0D0D 100%);
+    }
+    .bg-wrapped-10 {
+      background: linear-gradient(165deg, #0D0D0D 0%, #3b0764 55%, #FF3366 100%);
+    }
+    .bg-wrapped-11 {
+      background: linear-gradient(165deg, #090d16 0%, #111827 65%, #1e293b 100%);
+    }
+    .bg-wrapped-12 {
+      background: linear-gradient(150deg, #1DB954 0%, #7D2AE8 50%, #0D0D0D 100%);
+    }
+
+    /* Slot na zdjęcie użytkownika */
+    .photo-slot {
+      position: relative;
+      border: 2px dashed rgba(255, 255, 255, 0.45);
+      background: rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+    .photo-slot:hover {
+      border-color: #ffffff;
+      background: rgba(0, 0, 0, 0.42);
+    }
+    .photo-slot.has-photo {
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Główny kontener telefonu (9:16 na desktopie, 100% na telefonie) -->
+  <div class="phone-shell" id="phoneShell">
+
+    <!-- Górna nakładka: Paski postępu + Kontrolki -->
+    <div class="absolute top-0 left-0 right-0 z-40 px-3 pt-3 pb-2 bg-gradient-to-b from-black/75 via-black/35 to-transparent">
+      <!-- 12 pasków postępu Story -->
+      <div class="grid grid-cols-12 gap-1 mb-2.5" id="progressContainer"></div>
+
+      <!-- Pasek informacji + przyciski -->
+      <div class="flex items-center justify-between px-1">
+        <div class="flex items-center gap-2">
+          <div class="w-7 h-7 rounded-full bg-[#1DB954] text-black font-display font-black text-xs flex items-center justify-center shadow">
+            26
+          </div>
+          <div class="leading-tight">
+            <p class="text-xs font-extrabold tracking-wide text-white">TRAVEL WRAPPED</p>
+            <p class="text-[10px] text-white/75 font-medium" id="slideIndicator">1 / 12 • Start</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 interactive-el">
+          <button id="openGalleryBtn" title="Zarządzaj zdjęciami" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-[11px] font-bold text-white flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-camera text-[#1DB954]"></i>
+            <span>Zdjęcia</span>
+          </button>
+          <button id="pauseBtn" title="Pauza / Wznów" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white text-xs flex items-center justify-center transition">
+            <i class="fa-solid fa-pause" id="pauseIcon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Niewidoczne strefy dotykowe (Lewo = Wstecz, Prawo = Dalej) -->
+    <div class="tap-zone-left" id="tapLeft" title="Poprzedni slajd"></div>
+    <div class="tap-zone-right" id="tapRight" title="Następny slajd"></div>
+
+    <!-- =========================================================
+         SLAJD 1: OKŁADKA
+         ========================================================= -->
+    <section class="slide bg-wrapped-1 active" data-index="0" data-label="Okładka">
+      <!-- Dekoracyjne kształty -->
+      <div class="absolute -right-14 top-20 w-52 h-52 rounded-full bg-[#1DB954]/30 blur-2xl pulse-bg pointer-events-none"></div>
+      <div class="absolute -left-10 bottom-24 w-44 h-44 rounded-3xl rotate-12 border-4 border-white/15 float-shape pointer-events-none"></div>
+
+      <div class="mt-2">
+        <span class="inline-block px-3 py-1 rounded-full bg-black/40 border border-white/20 text-[11px] font-extrabold tracking-widest uppercase text-[#1DB954] anim-up-1">
+          PODSUMOWANIE ROKU 2026
+        </span>
+        <h1 class="font-display font-black text-[38px] leading-[1.03] mt-3 text-white anim-pop">
+          TWÓJ<br />
+          <span class="text-[#1DB954]">TRAVEL</span><br />
+          WRAPPED<br />
+          2026
+        </h1>
+        <p class="mt-3 text-sm font-semibold text-white/90 leading-snug anim-up-2">
+          12 miesięcy. 6 krajów. 24 wyjazdy.<br />
+          <span class="text-[#1DB954] font-extrabold">Zero nudy.</span>
+        </p>
+      </div>
+
+      <!-- Slot na zdjęcie okładkowe -->
+      <div class="my-3 interactive-el anim-up-3">
+        <div class="photo-slot h-56 flex flex-col items-center justify-center text-center p-4 cursor-pointer" data-photo-key="slide1" onclick="triggerSlotUpload('slide1')">
+          <img id="img-slide1" class="hidden absolute inset-0 w-full h-full object-cover" alt="Zdjęcie roku" />
+          <div id="placeholder-slide1" class="flex flex-col items-center">
+            <div class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center mb-2">
+              <i class="fa-solid fa-image text-lg text-[#1DB954]"></i>
+            </div>
+            <p class="text-xs font-extrabold text-white">Dodaj swoje zdjęcie roku</p>
+            <p class="text-[11px] text-white/70 mt-0.5">Kliknij, aby wstawić fotkę na okładkę</p>
+          </div>
+          <button id="change-slide1" class="hidden absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/70 text-[10px] font-bold text-white border border-white/25">
+            <i class="fa-solid fa-rotate mr-1"></i>Zmień
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-white/75 font-semibold anim-up-4">
+        <span>Dotknij prawą stronę, aby ruszyć →</span>
+        <span class="px-2 py-0.5 rounded bg-white/10 text-white">2026</span>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 2: CZAS POZA DOMEM (80 DNI)
+         ========================================================= -->
+    <section class="slide bg-wrapped-2" data-index="1" data-label="80 dni poza domem">
+      <div class="absolute right-[-30px] top-28 w-48 h-48 rounded-full bg-white/10 float-shape pointer-events-none"></div>
+
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-black/35 text-[11px] font-extrabold tracking-widest uppercase text-white anim-up-1">
+          CZAS W TRASIE
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-2 anim-up-1">
+          Plecak był Twoim drugim domem
+        </h2>
+      </div>
+
+      <div class="my-auto text-center py-4">
+        <div class="inline-block px-4 py-1.5 rounded-2xl bg-black/30 backdrop-blur-md border border-white/15 mb-2 anim-up-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-pink-200">Łącznie poza domem</span>
+        </div>
+        <div class="font-display font-black text-[76px] leading-none text-white drop-shadow-lg anim-pop">
+          <span class="counter" data-target="80" data-decimals="0">0</span>
+          <span class="block text-3xl tracking-wider text-[#FF9F1C] mt-1">DNI</span>
+        </div>
+
+        <div class="mt-5 bg-black/35 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-left anim-up-3">
+          <p class="text-sm font-bold text-white leading-relaxed">
+            Prawie <span class="text-[#FF9F1C] font-extrabold">22% całego 2026 roku</span> spędziłeś z plecakiem lub walizką.
+          </p>
+          <div class="mt-2.5 pt-2.5 border-t border-white/15 flex items-center gap-2.5">
+            <span class="text-xl">🔥</span>
+            <p class="text-xs text-white/90 font-medium">
+              W lipcu byłeś w domu tylko przez <strong class="text-white underline">1 dzień (30 lipca)</strong>!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-[11px] text-white/70 font-semibold anim-up-4">
+        Średnio co 4,5 dnia byłeś w podróży
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 3: KALENDARZ ROKU (12 MIESIĘCY)
+         ========================================================= -->
+    <section class="slide bg-wrapped-3" data-index="2" data-label="Kalendarz 2026">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-[#7D2AE8]/40 border border-purple-300/30 text-[11px] font-extrabold tracking-widest uppercase text-purple-200 anim-up-1">
+          TWÓJ KALENDARZ
+        </span>
+        <h2 class="font-display font-black text-[23px] leading-tight mt-1.5 anim-up-1">
+          80 zaznaczonych dni w 2026
+        </h2>
+        <p class="text-xs text-white/80 mt-1 anim-up-2">
+          Zobacz, jak wyglądał Twój maraton od stycznia do listopada:
+        </p>
+      </div>
+
+      <!-- Kompaktowa siatka 12 miesięcy generowana w JS -->
+      <div id="miniCalendarGrid" class="grid grid-cols-3 gap-2 my-2 anim-up-2"></div>
+
+      <!-- Legenda i wyróżnienie lata -->
+      <div class="bg-black/45 border border-white/15 rounded-2xl p-3 anim-up-3">
+        <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#1DB954] inline-block"></span> Wyjazdy w Polsce</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#FF3366] inline-block"></span> Zagranica (5 krajów)</span>
+        </div>
+        <p class="text-[11px] text-purple-200 leading-snug">
+          <strong>Szczyt sezonu:</strong> od 6 lipca do 13 sierpnia aż <strong>38 dni</strong> w trasie (pielgrzymki, morze, kajaki, Medjugorje, Chorwacja i Wenecja).
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 4: ŁĄCZNY DYSTANS (23 088 KM)
+         ========================================================= -->
+    <section class="slide bg-wrapped-4" data-index="3" data-label="23 088 km">
+      <div class="absolute -left-12 top-32 w-44 h-44 rounded-full bg-white/15 blur-xl pulse-bg pointer-events-none"></div>
+
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-black/40 text-[11px] font-extrabold tracking-widest uppercase text-[#1DB954] anim-up-1">
+          ŁĄCZNY DYSTANS
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-1.5 anim-up-1">
+          Ponad połowa obwodu Ziemi!
+        </h2>
+      </div>
+
+      <div class="my-2">
+        <div class="bg-black/35 backdrop-blur-md border border-white/20 rounded-3xl p-4 text-center anim-pop">
+          <p class="font-display font-black text-[46px] leading-none text-white">
+            <span class="counter" data-target="23088" data-decimals="0" data-space="true">0</span>
+            <span class="text-2xl text-[#1DB954] ml-1">KM</span>
+          </p>
+          <p class="text-xs text-white/90 font-semibold mt-2 leading-relaxed">
+            Więcej niż połowa obwodu Ziemi na równiku!<br />
+            W tym <strong class="text-[#1DB954]">22 723 km</strong> pojazdami i <strong class="text-[#FF9F1C]">365 km</strong> na własnych nogach.
+          </p>
+        </div>
+
+        <!-- Slot na zdjęcie z trasy -->
+        <div class="mt-3 interactive-el anim-up-3">
+          <div class="photo-slot h-44 flex flex-col items-center justify-center text-center p-3 cursor-pointer" data-photo-key="slide4" onclick="triggerSlotUpload('slide4')">
+            <img id="img-slide4" class="hidden absolute inset-0 w-full h-full object-cover" alt="Zdjęcie z podróży" />
+            <div id="placeholder-slide4" class="flex flex-col items-center">
+              <i class="fa-solid fa-road text-xl text-[#1DB954] mb-1.5"></i>
+              <p class="text-xs font-extrabold text-white">Dodaj zdjęcie z drogi / widoku z okna</p>
+              <p class="text-[10px] text-white/70">Kliknij, aby wkleić fotografię</p>
+            </div>
+            <button id="change-slide4" class="hidden absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/70 text-[10px] font-bold text-white border border-white/25">
+              <i class="fa-solid fa-rotate mr-1"></i>Zmień
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 text-center anim-up-4">
+        <div class="bg-black/35 rounded-xl p-2 border border-white/10">
+          <p class="text-[10px] uppercase text-white/70 font-bold">Top dystans</p>
+          <p class="text-xs font-extrabold text-white mt-0.5">✈️ Samolot • 9 980 km</p>
+        </div>
+        <div class="bg-black/35 rounded-xl p-2 border border-white/10">
+          <p class="text-[10px] uppercase text-white/70 font-bold">Top czas</p>
+          <p class="text-xs font-extrabold text-white mt-0.5">🚶 Pieszo • 85,0 h</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 5: PIELGRZYMKOWY REKORD (365 KM PIESZO)
+         ========================================================= -->
+    <section class="slide bg-wrapped-5" data-index="4" data-label="365 km pieszo">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-black/40 text-[11px] font-extrabold tracking-widest uppercase text-[#FF9F1C] anim-up-1">
+          SIŁA WŁASNYCH NÓG
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-1.5 anim-up-1">
+          Kilometr za każdy dzień roku
+        </h2>
+      </div>
+
+      <div class="my-1">
+        <div class="flex items-center justify-between bg-black/35 border border-white/20 rounded-2xl px-4 py-3 anim-pop">
+          <div>
+            <p class="font-display font-black text-4xl text-white">
+              <span class="counter" data-target="365" data-decimals="0">0</span> KM
+            </p>
+            <p class="text-xs font-extrabold text-[#FF9F1C] uppercase tracking-wider">PIESZO NA PIELGRZYMKACH</p>
+          </div>
+          <div class="text-right">
+            <p class="font-display font-black text-2xl text-white">85,0 h</p>
+            <p class="text-[11px] text-white/80 font-semibold">marszu</p>
+          </div>
+        </div>
+
+        <div class="mt-2.5 space-y-2 anim-up-2">
+          <div class="bg-black/30 rounded-xl p-2.5 border border-white/10 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-extrabold text-white">Poznań → Częstochowa</p>
+              <p class="text-[11px] text-white/80">10 dni lipcowej pielgrzymki</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-[#FF9F1C] text-black font-display font-black text-xs">320 km</span>
+          </div>
+          <div class="bg-black/30 rounded-xl p-2.5 border border-white/10 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-extrabold text-white">Bydgoszcz → Inowrocław</p>
+              <p class="text-[11px] text-white/80">2 dni w drodze w lipcu</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-white text-black font-display font-black text-xs">45 km</span>
+          </div>
+        </div>
+
+        <!-- Slot na zdjęcie z pielgrzymki -->
+        <div class="mt-2.5 interactive-el anim-up-3">
+          <div class="photo-slot h-36 flex flex-col items-center justify-center text-center p-3 cursor-pointer" data-photo-key="slide5" onclick="triggerSlotUpload('slide5')">
+            <img id="img-slide5" class="hidden absolute inset-0 w-full h-full object-cover" alt="Zdjęcie z pielgrzymki" />
+            <div id="placeholder-slide5" class="flex flex-col items-center">
+              <i class="fa-solid fa-person-hiking text-xl text-[#FF9F1C] mb-1"></i>
+              <p class="text-xs font-extrabold text-white">Dodaj zdjęcie z pielgrzymki</p>
+              <p class="text-[10px] text-white/70">Jasna Góra lub trasa piesza</p>
+            </div>
+            <button id="change-slide5" class="hidden absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/70 text-[10px] font-bold text-white border border-white/25">
+              <i class="fa-solid fa-rotate mr-1"></i>Zmień
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-[11px] text-white/75 font-semibold anim-up-4">
+        Ponad 3,5 doby ciągłego marszu!
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 6: KRÓL TRASY - FLIXBUS I AUTOKARY (66,2 H)
+         ========================================================= -->
+    <section class="slide bg-wrapped-6" data-index="5" data-label="FlixBus i Autokary">
+      <div class="absolute right-[-20px] bottom-24 w-44 h-44 rounded-3xl rotate-12 bg-purple-400/15 float-shape pointer-events-none"></div>
+
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-black/40 text-[11px] font-extrabold tracking-widest uppercase text-purple-200 anim-up-1">
+          TOP 1 W GODZINACH (POJAZDY)
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-1.5 anim-up-1">
+          KRÓL TRASY:<br />FLIXBUS I AUTOKARY
+        </h2>
+      </div>
+
+      <div class="my-auto space-y-3">
+        <div class="bg-black/40 border border-purple-300/25 rounded-3xl p-5 text-center anim-pop">
+          <div class="w-12 h-12 rounded-2xl bg-[#1DB954] text-black flex items-center justify-center mx-auto mb-2 text-xl shadow-lg">
+            <i class="fa-solid fa-bus"></i>
+          </div>
+          <p class="font-display font-black text-5xl text-white">
+            <span class="counter" data-target="66.2" data-decimals="1">0</span> h
+          </p>
+          <p class="text-sm font-extrabold text-[#1DB954] mt-1">4 880 km w trasie</p>
+        </div>
+
+        <p class="text-xs text-white/90 font-medium leading-relaxed bg-black/30 rounded-2xl p-3.5 border border-white/10 anim-up-2">
+          Od nocnych przejazdów na <strong>HYROX</strong> po wielką bałkańską wyprawę do <strong>Medjugorje</strong> i chorwackiego <strong>Omiśu</strong>.
+        </p>
+
+        <div class="space-y-1.5 text-xs anim-up-3">
+          <div class="flex justify-between bg-white/10 rounded-xl px-3 py-2">
+            <span class="font-bold">🇧🇦🇭🇷 Medjugorje & Omiš</span>
+            <span class="font-extrabold text-[#1DB954]">42,0 h • 3 150 km</span>
+          </div>
+          <div class="flex justify-between bg-white/10 rounded-xl px-3 py-2">
+            <span class="font-bold">🇬🇷 Grecja + Katowice</span>
+            <span class="font-extrabold text-[#1DB954]">13,0 h • 945 km</span>
+          </div>
+          <div class="flex justify-between bg-white/10 rounded-xl px-3 py-2">
+            <span class="font-bold">🇮🇹🇧🇬🇵🇱 Bergamo, Rila, Toruń</span>
+            <span class="font-extrabold text-[#1DB954]">11,2 h • 785 km</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-[11px] text-purple-200/80 font-semibold anim-up-4">
+        Fotel numer 1 przy oknie zaliczony!
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 7: PODNIEBNE KILOMETRY - SAMOLOT (9 980 KM)
+         ========================================================= -->
+    <section class="slide bg-wrapped-7" data-index="6" data-label="9 980 km samolotem">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-black/40 text-[11px] font-extrabold tracking-widest uppercase text-sky-200 anim-up-1">
+          TOP 1 W DYSTANSIE
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-1.5 anim-up-1">
+          9 980 KM W POWIETRZU
+        </h2>
+      </div>
+
+      <div class="my-2">
+        <div class="bg-black/35 border border-sky-300/25 rounded-3xl p-4 text-center anim-pop">
+          <div class="flex items-center justify-center gap-3">
+            <i class="fa-solid fa-plane-departure text-2xl text-sky-300"></i>
+            <span class="font-display font-black text-4xl text-white">
+              <span class="counter" data-target="9980" data-decimals="0" data-space="true">0</span> km
+            </span>
+          </div>
+          <p class="text-sm font-extrabold text-sky-300 mt-1">17,8 h lotów • Ponad 43% całego dystansu!</p>
+          <p class="text-[11px] text-white/85 mt-1.5 leading-snug">
+            Rzym • Ateny • Saloniki • Sofia • Wenecja • Mediolan Bergamo
+          </p>
+        </div>
+
+        <!-- Slot na zdjęcie z samolotu / lotniska -->
+        <div class="mt-3 interactive-el anim-up-3">
+          <div class="photo-slot h-44 flex flex-col items-center justify-center text-center p-3 cursor-pointer" data-photo-key="slide7" onclick="triggerSlotUpload('slide7')">
+            <img id="img-slide7" class="hidden absolute inset-0 w-full h-full object-cover" alt="Zdjęcie z lotu" />
+            <div id="placeholder-slide7" class="flex flex-col items-center">
+              <i class="fa-solid fa-cloud-sun text-xl text-sky-300 mb-1.5"></i>
+              <p class="text-xs font-extrabold text-white">Dodaj zdjęcie ze skrzydłem samolotu</p>
+              <p class="text-[10px] text-white/70">Rzym, Grecja, Sofia lub Wenecja</p>
+            </div>
+            <button id="change-slide7" class="hidden absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/70 text-[10px] font-bold text-white border border-white/25">
+              <i class="fa-solid fa-rotate mr-1"></i>Zmień
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-[11px] text-sky-200/80 font-semibold anim-up-4">
+        6 lotnisk i 8 startów oraz lądowań w 2026
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 8: POLSKIE TORY I SZOSY (POCIĄG & AUTO)
+         ========================================================= -->
+    <section class="slide bg-wrapped-8" data-index="7" data-label="Pociąg i Auto">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-black/40 text-[11px] font-extrabold tracking-widest uppercase text-emerald-300 anim-up-1">
+          POLSKA WZDŁUŻ I WSZERZ
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-1.5 anim-up-1">
+          POLSKIE TORY I SZOSY
+        </h2>
+      </div>
+
+      <div class="my-auto space-y-3">
+        <!-- Pociąg -->
+        <div class="bg-black/40 border border-emerald-300/25 rounded-2xl p-4 anim-up-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-emerald-300">🚆 POCIĄG</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200 text-xs font-bold">4 742 km</span>
+          </div>
+          <p class="font-display font-black text-4xl text-white mt-1">
+            <span class="counter" data-target="58.7" data-decimals="1">0</span> h
+          </p>
+          <p class="text-[11px] text-white/80 mt-1">
+            Bydgoszcz, Mosina, Katowice, Częstochowa, Kraków, Szklarska Poręba, Warszawa, Świnoujście, Kołobrzeg i Łódź.
+          </p>
+        </div>
+
+        <!-- Auto -->
+        <div class="bg-black/40 border border-white/20 rounded-2xl p-4 anim-up-3">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-extrabold text-[#FF9F1C]">🚗 AUTO</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-xs font-bold">3 121 km</span>
+          </div>
+          <p class="font-display font-black text-4xl text-white mt-1">
+            <span class="counter" data-target="37.2" data-decimals="1">0</span> h
+          </p>
+          <p class="text-[11px] text-white/80 mt-1">
+            Mielec (robotyka), Gdańsk (HYROX), Kudowa-Zdrój, Zacisze nad Wdą, kajaki w Łobezie i Konarzewo.
+          </p>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-white/90 font-semibold anim-up-4">
+        Od Sylwestra w Bydgoszczy aż po jesienny Gdańsk!
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 9: 6 KRAJÓW NA MAPIE
+         ========================================================= -->
+    <section class="slide bg-wrapped-9" data-index="8" data-label="6 krajów">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-black/40 text-[11px] font-extrabold tracking-widest uppercase text-pink-200 anim-up-1">
+          PIECZĄTKI W PASZPORCIE
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-1.5 anim-up-1">
+          6 KRAJÓW NA MAPIE
+        </h2>
+      </div>
+
+      <div class="my-1.5">
+        <div class="grid grid-cols-2 gap-2 anim-up-2">
+          <div class="bg-black/35 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+            <span class="text-2xl">🇵🇱</span>
+            <div>
+              <p class="text-xs font-extrabold">Polska</p>
+              <p class="text-[10px] text-white/75">18 wyjazdów</p>
+            </div>
+          </div>
+          <div class="bg-black/35 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+            <span class="text-2xl">🇮🇹</span>
+            <div>
+              <p class="text-xs font-extrabold">Włochy</p>
+              <p class="text-[10px] text-white/75">Rzym (18!), Wenecja</p>
+            </div>
+          </div>
+          <div class="bg-black/35 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+            <span class="text-2xl">🇬🇷</span>
+            <div>
+              <p class="text-xs font-extrabold">Grecja</p>
+              <p class="text-[10px] text-white/75">Ateny, Meteory, Saloniki</p>
+            </div>
+          </div>
+          <div class="bg-black/35 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+            <span class="text-2xl">🇧🇬</span>
+            <div>
+              <p class="text-xs font-extrabold">Bułgaria</p>
+              <p class="text-[10px] text-white/75">Sofia, Góry Rylskie</p>
+            </div>
+          </div>
+          <div class="bg-black/35 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+            <span class="text-2xl">🇧🇦</span>
+            <div>
+              <p class="text-xs font-extrabold">Bośnia i Herc.</p>
+              <p class="text-[10px] text-white/75">Medjugorje (DM)</p>
+            </div>
+          </div>
+          <div class="bg-black/35 border border-white/15 rounded-xl p-2.5 flex items-center gap-2.5">
+            <span class="text-2xl">🇭🇷</span>
+            <div>
+              <p class="text-xs font-extrabold">Chorwacja</p>
+              <p class="text-[10px] text-white/75">Omiš nad Adriatykiem</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slot na zdjęcie z zagranicy -->
+        <div class="mt-2.5 interactive-el anim-up-3">
+          <div class="photo-slot h-36 flex flex-col items-center justify-center text-center p-3 cursor-pointer" data-photo-key="slide9" onclick="triggerSlotUpload('slide9')">
+            <img id="img-slide9" class="hidden absolute inset-0 w-full h-full object-cover" alt="Zdjęcie z zagranicy" />
+            <div id="placeholder-slide9" class="flex flex-col items-center">
+              <i class="fa-solid fa-earth-europe text-xl text-pink-200 mb-1"></i>
+              <p class="text-xs font-extrabold text-white">Dodaj ulubione zdjęcie z zagranicy</p>
+              <p class="text-[10px] text-white/70">Rzym, Meteory, Góry Rylskie, Omiš lub Wenecja</p>
+            </div>
+            <button id="change-slide9" class="hidden absolute bottom-2 right-2 px-2.5 py-1 rounded-full bg-black/70 text-[10px] font-bold text-white border border-white/25">
+              <i class="fa-solid fa-rotate mr-1"></i>Zmień
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center text-[11px] text-white/80 font-medium anim-up-4">
+        Od 18. urodzin w Rzymie po Omiš i Wenecję!
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 10: NAJLEPSZE EKIPY 2026
+         ========================================================= -->
+    <section class="slide bg-wrapped-10" data-index="9" data-label="Najlepsze ekipy">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-black/40 text-[11px] font-extrabold tracking-widest uppercase text-[#FF3366] anim-up-1">
+          LUDZIE TWORZĄ PODRÓŻE
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-1.5 anim-up-1">
+          NAJLEPSZE EKIPY 2026
+        </h2>
+      </div>
+
+      <div class="my-auto space-y-2.5">
+        <div class="bg-black/40 border border-pink-400/30 rounded-2xl p-3 anim-up-1">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">❤️</span>
+            <h3 class="text-sm font-extrabold text-white">Z Matyldą</h3>
+          </div>
+          <p class="text-xs text-white/85 mt-1">
+            Częstochowa, Sofia, Góry Rylskie i romantyczna Wenecja.
+          </p>
+        </div>
+
+        <div class="bg-black/40 border border-amber-400/30 rounded-2xl p-3 anim-up-2">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">👊</span>
+            <h3 class="text-sm font-extrabold text-white">Z chłopakami</h3>
+          </div>
+          <p class="text-xs text-white/85 mt-1">
+            Grecja (Ateny–Meteory–Saloniki) i namioty w Szklarskiej Porębie z Matim.
+          </p>
+        </div>
+
+        <div class="bg-black/40 border border-emerald-400/30 rounded-2xl p-3 anim-up-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🙏</span>
+            <h3 class="text-sm font-extrabold text-white">Pielgrzymki i DM</h3>
+          </div>
+          <p class="text-xs text-white/85 mt-1">
+            Częstochowa, Medjugorje + Omiš, 2× spływy kajakowe i Konarzewo.
+          </p>
+        </div>
+
+        <div class="bg-black/40 border border-sky-400/30 rounded-2xl p-3 anim-up-4">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">👨‍👩‍👧‍👦</span>
+            <h3 class="text-sm font-extrabold text-white">Rodzinnie & HYROX</h3>
+          </div>
+          <p class="text-xs text-white/85 mt-1">
+            Kudowa-Zdrój, Świnoujście oraz 2× zawody HYROX (Katowice i Gdańsk).
+          </p>
+        </div>
+      </div>
+
+      <p class="text-center text-[11px] text-white/75 font-semibold">
+        Wspomnienia na całe życie
+      </p>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 11: WYKRESY PODSUMOWUJĄCE (CZAS VS DYSTANS)
+         ========================================================= -->
+    <section class="slide bg-wrapped-11" data-index="10" data-label="Wykresy statystyk">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-[11px] font-extrabold tracking-widest uppercase text-[#1DB954] anim-up-1">
+          TWARDE LICZBY 2026
+        </span>
+        <h2 class="font-display font-black text-2xl leading-tight mt-1.5 anim-up-1">
+          Czas vs Dystans
+        </h2>
+
+        <!-- Przełącznik Czas / Dystans -->
+        <div class="mt-2.5 grid grid-cols-2 gap-1.5 bg-white/10 p-1 rounded-xl interactive-el anim-up-2">
+          <button id="btnModeTime" onclick="setChartMode('time')" class="py-1.5 rounded-lg text-xs font-extrabold bg-[#1DB954] text-black transition">
+            ⏱️ Czas (264,9 h)
+          </button>
+          <button id="btnModeDist" onclick="setChartMode('dist')" class="py-1.5 rounded-lg text-xs font-extrabold text-white/80 hover:text-white transition">
+            📏 Dystans (23 088 km)
+          </button>
+        </div>
+      </div>
+
+      <!-- Kontener słupków -->
+      <div id="chartBarsContainer" class="my-auto space-y-3 py-2 anim-up-3"></div>
+
+      <!-- Podsumowanie na dole -->
+      <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center anim-up-4">
+        <p id="chartFooterMain" class="text-sm font-extrabold text-white">
+          Łącznie: <span class="text-[#1DB954]">264,9 godzin</span> w drodze
+        </p>
+        <p id="chartFooterSub" class="text-[11px] text-white/75 mt-0.5">
+          To ponad 11 pełnych dób (24h) nieprzerwanego ruchu!
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SLAJD 12: ODZNAKA I FINAŁ
+         ========================================================= -->
+    <section class="slide bg-wrapped-12" data-index="11" data-label="Podsumowanie">
+      <div class="text-center mt-1">
+        <span class="inline-block px-3 py-1 rounded-full bg-black/45 border border-white/20 text-[10px] font-extrabold tracking-widest uppercase text-[#1DB954] anim-up-1">
+          TWÓJ TYP PODRÓŻNIKA
+        </span>
+        <h2 class="font-display font-black text-[26px] leading-tight mt-2 text-white anim-pop">
+          NIEZMORDOWANY<br />ODKRYWCA
+        </h2>
+      </div>
+
+      <!-- Karta Podsumowująca Wrapped -->
+      <div id="summaryCard" class="my-2 bg-[#0D0D0D]/85 backdrop-blur-xl border border-white/20 rounded-3xl p-4 shadow-2xl anim-up-2">
+        <div class="flex items-center justify-between pb-3 border-b border-white/15">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-widest text-[#1DB954]">TRAVEL WRAPPED</p>
+            <p class="font-display font-black text-xl text-white">2026</p>
+          </div>
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#1DB954] to-[#7D2AE8] flex items-center justify-center text-lg">
+            🧭
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 my-3">
+          <div class="bg-white/5 rounded-2xl p-2.5">
+            <p class="text-[10px] text-white/65 font-bold uppercase">Poza domem</p>
+            <p class="font-display font-black text-xl text-[#FF3366]">80 dni</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2.5">
+            <p class="text-[10px] text-white/65 font-bold uppercase">Kraje</p>
+            <p class="font-display font-black text-xl text-[#FF9F1C]">6 krajów</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2.5">
+            <p class="text-[10px] text-white/65 font-bold uppercase">Dystans</p>
+            <p class="font-display font-black text-xl text-[#1DB954]">23 088 km</p>
+          </div>
+          <div class="bg-white/5 rounded-2xl p-2.5">
+            <p class="text-[10px] text-white/65 font-bold uppercase">W drodze</p>
+            <p class="font-display font-black text-xl text-sky-400">264,9 h</p>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-white/80 leading-snug text-center">
+          🇵🇱 • 🇮🇹 • 🇬🇷 • 🇧🇬 • 🇧🇦 • 🇭🇷<br />
+          <span class="text-white/60">365 km pieszo • 2× HYROX • 24 wyjazdy</span>
+        </p>
+      </div>
+
+      <div class="text-center space-y-2.5 interactive-el anim-up-3">
+        <p class="font-display font-black text-lg text-white">
+          Dokąd lecimy w 2027? ✈️
+        </p>
+        <div class="flex gap-2 justify-center">
+          <button onclick="restartStory()" class="px-4 py-2.5 rounded-full bg-white text-black font-extrabold text-xs flex items-center gap-1.5 shadow-lg hover:scale-105 transition">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span>Obejrzyj od nowa</span>
+          </button>
+          <button onclick="copyStatsText()" class="px-4 py-2.5 rounded-full bg-black/60 border border-white/25 text-white font-extrabold text-xs flex items-center gap-1.5 hover:bg-black/80 transition">
+            <i class="fa-solid fa-share-nodes text-[#1DB954]"></i>
+            <span id="copyBtnLabel">Kopiuj wynik</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ukryty input do wgrywania zdjęć -->
+    <input type="file" id="hiddenPhotoInput" accept="image/*" class="hidden" />
+
+    <!-- Modal / Szuflada zarządzania zdjęciami -->
+    <div id="photoModal" class="hidden absolute inset-0 z-50 bg-black/90 backdrop-blur-lg p-5 flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between pb-3 border-b border-white/15">
+          <div>
+            <h3 class="font-display font-black text-lg text-white">Twoje zdjęcia w Wrapped</h3>
+            <p class="text-xs text-white/70">Wgraj fotki z galerii telefonu — pojawią się na slajdach</p>
+          </div>
+          <button id="closeGalleryBtn" class="w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="mt-4 space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+          <!-- Slot 1 -->
+          <div class="bg-white/10 rounded-2xl p-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-black/50 overflow-hidden flex items-center justify-center border border-white/15">
+                <img id="thumb-slide1" class="hidden w-full h-full object-cover" />
+                <i id="icon-slide1" class="fa-solid fa-image text-[#1DB954]"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-white">Slajd 1: Okładka 2026</p>
+                <p class="text-[11px] text-white/65">Główne zdjęcie otwierające</p>
+              </div>
+            </div>
+            <button onclick="triggerSlotUpload('slide1')" class="px-3 py-1.5 rounded-full bg-[#1DB954] text-black text-xs font-extrabold">
+              Wybierz
+            </button>
+          </div>
+
+          <!-- Slot 4 -->
+          <div class="bg-white/10 rounded-2xl p-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-black/50 overflow-hidden flex items-center justify-center border border-white/15">
+                <img id="thumb-slide4" class="hidden w-full h-full object-cover" />
+                <i id="icon-slide4" class="fa-solid fa-road text-[#1DB954]"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-white">Slajd 4: 23 088 km w trasie</p>
+                <p class="text-[11px] text-white/65">Widok z drogi / podróży</p>
+              </div>
+            </div>
+            <button onclick="triggerSlotUpload('slide4')" class="px-3 py-1.5 rounded-full bg-[#1DB954] text-black text-xs font-extrabold">
+              Wybierz
+            </button>
+          </div>
+
+          <!-- Slot 5 -->
+          <div class="bg-white/10 rounded-2xl p-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-black/50 overflow-hidden flex items-center justify-center border border-white/15">
+                <img id="thumb-slide5" class="hidden w-full h-full object-cover" />
+                <i id="icon-slide5" class="fa-solid fa-person-hiking text-[#FF9F1C]"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-white">Slajd 5: Pielgrzymki (365 km)</p>
+                <p class="text-[11px] text-white/65">Częstochowa lub Inowrocław</p>
+              </div>
+            </div>
+            <button onclick="triggerSlotUpload('slide5')" class="px-3 py-1.5 rounded-full bg-[#1DB954] text-black text-xs font-extrabold">
+              Wybierz
+            </button>
+          </div>
+
+          <!-- Slot 7 -->
+          <div class="bg-white/10 rounded-2xl p-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-black/50 overflow-hidden flex items-center justify-center border border-white/15">
+                <img id="thumb-slide7" class="hidden w-full h-full object-cover" />
+                <i id="icon-slide7" class="fa-solid fa-plane text-sky-400"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-white">Slajd 7: Loty (9 980 km)</p>
+                <p class="text-[11px] text-white/65">Skrzydło samolotu lub lotnisko</p>
+              </div>
+            </div>
+            <button onclick="triggerSlotUpload('slide7')" class="px-3 py-1.5 rounded-full bg-[#1DB954] text-black text-xs font-extrabold">
+              Wybierz
+            </button>
+          </div>
+
+          <!-- Slot 9 -->
+          <div class="bg-white/10 rounded-2xl p-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-black/50 overflow-hidden flex items-center justify-center border border-white/15">
+                <img id="thumb-slide9" class="hidden w-full h-full object-cover" />
+                <i id="icon-slide9" class="fa-solid fa-earth-europe text-pink-400"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-white">Slajd 9: 6 krajów na mapie</p>
+                <p class="text-[11px] text-white/65">Rzym, Grecja, Bułgaria, Omiš, Wenecja</p>
+              </div>
+            </div>
+            <button onclick="triggerSlotUpload('slide9')" class="px-3 py-1.5 rounded-full bg-[#1DB954] text-black text-xs font-extrabold">
+              Wybierz
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button id="doneGalleryBtn" class="w-full py-3 rounded-full bg-white text-black font-extrabold text-sm">
+        Gotowe, wróć do prezentacji
+      </button>
+    </div>
+
+    <!-- Komunikat Toast (bez alert()) -->
+    <div id="toastMsg" class="hidden absolute bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-white text-black font-extrabold text-xs shadow-xl whitespace-nowrap">
+      Skopiowano podsumowanie!
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. KONFIGURACJA SLAJDÓW I TIMERA STORY
+    // =========================================================
+    const SLIDE_DURATION = 6500; // 6.5 sekundy na slajd
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    const progressContainer = document.getElementById('progressContainer');
+    const slideIndicator = document.getElementById('slideIndicator');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const pauseIcon = document.getElementById('pauseIcon');
+
+    let currentIndex = 0;
+    let isPaused = false;
+    let isHolding = false;
+    let slideStartTime = performance.now();
+    let elapsedBeforePause = 0;
+    let rafId = null;
+
+    // Budowanie 12 pasków postępu na górze
+    const progressFills = [];
+    for (let i = 0; i < totalSlides; i++) {
+      const track = document.createElement('div');
+      track.className = 'h-1 rounded-full bg-white/30 overflow-hidden';
+      const fill = document.createElement('div');
+      fill.className = 'h-full bg-white rounded-full';
+      fill.style.width = '0%';
+      track.appendChild(fill);
+      progressContainer.appendChild(track);
+      progressFills.push(fill);
+    }
+
+    // =========================================================
+    // 2. GENEROWANIE MINI-KALENDARZA 2026 (SLAJD 3)
+    // =========================================================
+    function buildMiniCalendar() {
+      const grid = document.getElementById('miniCalendarGrid');
+      const months = [
+        { name: 'STY', days: 31, startOffset: 3, pl: [1, 31], intl: [20, 21, 22] },
+        { name: 'LUT', days: 28, startOffset: 6, pl: [21, 22, 23, 24, 25, 26, 27, 28], intl: [] },
+        { name: 'MAR', days: 31, startOffset: 6, pl: [11, 12, 14], intl: [] },
+        { name: 'KWI', days: 30, startOffset: 2, pl: [], intl: [14, 15, 16, 17, 18, 19, 20] },
+        { name: 'MAJ', days: 31, startOffset: 4, pl: [6, 7, 8, 15, 16], intl: [] },
+        { name: 'CZE', days: 30, startOffset: 0, pl: [4, 5, 6, 7], intl: [17, 18, 19, 20] },
+        { name: 'LIP', days: 31, startOffset: 2, pl: [6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29], intl: [31] },
+        { name: 'SIE', days: 31, startOffset: 5, pl: [18], intl: [1,2,3,4,5,6,7,8,10,11,12,13] },
+        { name: 'WRZ', days: 30, startOffset: 1, pl: [], intl: [] },
+        { name: 'PAŹ', days: 31, startOffset: 3, pl: [10, 11, 17, 18], intl: [] },
+        { name: 'LIS', days: 30, startOffset: 6, pl: [7, 8], intl: [] },
+        { name: 'GRU', days: 31, startOffset: 1, pl: [], intl: [] }
+      ];
+
+      months.forEach((m) => {
+        const card = document.createElement('div');
+        card.className = 'bg-black/40 border border-white/15 rounded-xl p-1.5';
+
+        const title = document.createElement('div');
+        title.className = 'text-[9px] font-extrabold text-purple-200 tracking-wider mb-1 text-center';
+        title.textContent = m.name;
+        card.appendChild(title);
+
+        const daysGrid = document.createElement('div');
+        daysGrid.className = 'grid grid-cols-7 gap-[2px]';
+
+        for (let empty = 0; empty < m.startOffset; empty++) {
+          const blank = document.createElement('div');
+          blank.className = 'h-1.5';
+          daysGrid.appendChild(blank);
+        }
+
+        for (let d = 1; d <= m.days; d++) {
+          const dot = document.createElement('div');
+          dot.className = 'h-1.5 rounded-[2px] ';
+          if (m.intl.includes(d)) {
+            dot.className += 'bg-[#FF3366] shadow-[0_0_4px_#FF3366]';
+          } else if (m.pl.includes(d)) {
+            dot.className += 'bg-[#1DB954] shadow-[0_0_4px_#1DB954]';
+          } else {
+            dot.className += 'bg-white/15';
+          }
+          daysGrid.appendChild(dot);
+        }
+
+        card.appendChild(daysGrid);
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================
+    // 3. WYKRESY SŁUPKOWE (SLAJD 11: CZAS VS DYSTANS)
+    // =========================================================
+    let currentChartMode = 'time';
+
+    const chartData = {
+      time: [
+        { label: 'Pieszo (365 km)', value: '85,0 h', pct: 100, color: '#FF9F1C', icon: 'fa-person-walking' },
+        { label: 'Bus / FlixBus', value: '66,2 h', pct: 77.9, color: '#1DB954', icon: 'fa-bus' },
+        { label: 'Pociąg', value: '58,7 h', pct: 69.1, color: '#38BDF8', icon: 'fa-train' },
+        { label: 'Auto', value: '37,2 h', pct: 43.8, color: '#FF3366', icon: 'fa-car' },
+        { label: 'Samolot', value: '17,8 h', pct: 20.9, color: '#A855F7', icon: 'fa-plane' }
+      ],
+      dist: [
+        { label: 'Samolot (17,8 h)', value: '9 980 km', pct: 100, color: '#38BDF8', icon: 'fa-plane' },
+        { label: 'Bus / FlixBus', value: '4 880 km', pct: 48.9, color: '#1DB954', icon: 'fa-bus' },
+        { label: 'Pociąg', value: '4 742 km', pct: 47.5, color: '#A855F7', icon: 'fa-train' },
+        { label: 'Auto', value: '3 121 km', pct: 31.3, color: '#FF3366', icon: 'fa-car' },
+        { label: 'Pieszo', value: '365 km', pct: 3.7, color: '#FF9F1C', icon: 'fa-person-walking' }
+      ]
+    };
+
+    function renderChart(mode, animate = true) {
+      const container = document.getElementById('chartBarsContainer');
+      const items = chartData[mode];
+      container.innerHTML = '';
+
+      items.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'space-y-1';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span class="flex items-center gap-2 text-white">
+              <i class="fa-solid ${item.icon} w-4 text-center" style="color:${item.color}"></i>
+              <span>${item.label}</span>
+            </span>
+            <span class="font-display text-sm text-white">${item.value}</span>
+          </div>
+          <div class="w-full h-3.5 bg-white/15 rounded-full overflow-hidden">
+            <div class="h-full rounded-full bar-fill" style="background:${item.color}; width: ${animate ? '0%' : item.pct + '%'}" data-target-width="${item.pct}%"></div>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      if (animate) {
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            container.querySelectorAll('.bar-fill').forEach((bar) => {
+              bar.style.width = bar.dataset.targetWidth;
+            });
+          }, 50);
+        });
+      }
+    }
+
+    function setChartMode(mode) {
+      currentChartMode = mode;
+      const btnTime = document.getElementById('btnModeTime');
+      const btnDist = document.getElementById('btnModeDist');
+      const mainFoot = document.getElementById('chartFooterMain');
+      const subFoot = document.getElementById('chartFooterSub');
+
+      if (mode === 'time') {
+        btnTime.className = 'py-1.5 rounded-lg text-xs font-extrabold bg-[#1DB954] text-black transition';
+        btnDist.className = 'py-1.5 rounded-lg text-xs font-extrabold text-white/80 hover:text-white transition';
+        mainFoot.innerHTML = 'Łącznie: <span class="text-[#1DB954]">264,9 godzin</span> w drodze';
+        subFoot.textContent = 'To ponad 11 pełnych dób (24h) nieprzerwanego ruchu!';
+      } else {
+        btnDist.className = 'py-1.5 rounded-lg text-xs font-extrabold bg-[#38BDF8] text-black transition';
+        btnTime.className = 'py-1.5 rounded-lg text-xs font-extrabold text-white/80 hover:text-white transition';
+        mainFoot.innerHTML = 'Łącznie: <span class="text-[#38BDF8]">23 088 km</span> w 2026 roku';
+        subFoot.textContent = '22 723 km pojazdami + 365 km pieszo na pielgrzymkach';
+      }
+
+      renderChart(mode, true);
+    }
+
+    // =========================================================
+    // 4. ANIMOWANE LICZNIKI LICZB
+    // =========================================================
+    function animateCounters(slideEl) {
+      const counters = slideEl.querySelectorAll('.counter');
+      counters.forEach((el) => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        const useSpace = el.dataset.space === 'true';
+        const duration = 950;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+
+          let formatted = current.toFixed(decimals);
+          if (decimals > 0) {
+            formatted = formatted.replace('.', ',');
+          } else if (useSpace) {
+            formatted = Math.round(current)
+              .toString()
+              .replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+          }
+          el.textContent = formatted;
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // =========================================================
+    // 5. NAWIGACJA SLAJDÓW I PĘTLA PASKÓW POSTĘPU
+    // =========================================================
+    function goToSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+
+      currentIndex = index;
+      elapsedBeforePause = 0;
+      slideStartTime = performance.now();
+
+      slides.forEach((s, idx) => {
+        if (idx === currentIndex) {
+          s.classList.add('active');
+          s.scrollTop = 0;
+        } else {
+          s.classList.remove('active');
+        }
+      });
+
+      // Aktualizacja pasków postępu przed i po aktywnym slajdzie
+      progressFills.forEach((fill, idx) => {
+        if (idx < currentIndex) fill.style.width = '100%';
+        else if (idx > currentIndex) fill.style.width = '0%';
+        else fill.style.width = '0%';
+      });
+
+      const label = slides[currentIndex].dataset.label || '';
+      slideIndicator.textContent = `${currentIndex + 1} / ${totalSlides} • ${label}`;
+
+      animateCounters(slides[currentIndex]);
+      if (currentIndex === 10) {
+        renderChart(currentChartMode, true);
+      }
+    }
+
+    function nextSlide() {
+      if (currentIndex < totalSlides - 1) {
+        goToSlide(currentIndex + 1);
+      } else {
+        // Na ostatnim slajdzie zatrzymaj pasek na 100%
+        progressFills[currentIndex].style.width = '100%';
+        setPaused(true);
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        goToSlide(currentIndex - 1);
+      } else {
+        goToSlide(0);
+      }
+    }
+
+    function restartStory() {
+      setPaused(false);
+      goToSlide(0);
+    }
+
+    function setPaused(state) {
+      if (isPaused === state) return;
+      isPaused = state;
+      if (isPaused) {
+        elapsedBeforePause += performance.now() - slideStartTime;
+        pauseIcon.className = 'fa-solid fa-play';
+      } else {
+        slideStartTime = performance.now();
+        pauseIcon.className = 'fa-solid fa-pause';
+      }
+    }
+
+    function updateLoop(now) {
+      if (!isPaused && !isHolding) {
+        const elapsed = elapsedBeforePause + (now - slideStartTime);
+        const pct = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
+        progressFills[currentIndex].style.width = `${pct}%`;
+
+        if (elapsed >= SLIDE_DURATION) {
+          nextSlide();
+        }
+      }
+      rafId = requestAnimationFrame(updateLoop);
+    }
+
+    // Zdarzenia kliknięcia i przytrzymania (Hold to pause jak na Instagramie/Spotify)
+    const tapLeft = document.getElementById('tapLeft');
+    const tapRight = document.getElementById('tapRight');
+    let holdTimer = null;
+    let wasHeld = false;
+
+    function handlePointerDown() {
+      wasHeld = false;
+      holdTimer = setTimeout(() => {
+        wasHeld = true;
+        isHolding = true;
+        if (!isPaused) {
+          elapsedBeforePause += performance.now() - slideStartTime;
+        }
+      }, 180);
+    }
+
+    function handlePointerUp(direction) {
+      clearTimeout(holdTimer);
+      if (isHolding) {
+        isHolding = false;
+        if (!isPaused) {
+          slideStartTime = performance.now();
+        }
+        return;
+      }
+      if (!wasHeld) {
+        if (direction === 'left') prevSlide();
+        else nextSlide();
+      }
+    }
+
+    tapLeft.addEventListener('pointerdown', handlePointerDown);
+    tapLeft.addEventListener('pointerup', () => handlePointerUp('left'));
+    tapLeft.addEventListener('pointerleave', () => {
+      clearTimeout(holdTimer);
+      if (isHolding) {
+        isHolding = false;
+        if (!isPaused) slideStartTime = performance.now();
+      }
+    });
+
+    tapRight.addEventListener('pointerdown', handlePointerDown);
+    tapRight.addEventListener('pointerup', () => handlePointerUp('right'));
+    tapRight.addEventListener('pointerleave', () => {
+      clearTimeout(holdTimer);
+      if (isHolding) {
+        isHolding = false;
+        if (!isPaused) slideStartTime = performance.now();
+      }
+    });
+
+    pauseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPaused(!isPaused);
+    });
+
+    // Obsługa klawiatury (Strzałki lewo/prawo + Spacja)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextSlide();
+      else if (e.key === 'ArrowLeft') prevSlide();
+      else if (e.key === ' ') {
+        e.preventDefault();
+        setPaused(!isPaused);
+      }
+    });
+
+    // =========================================================
+    // 6. DODAWANIE WŁASNYCH ZDJĘĆ NA SLAJDY
+    // =========================================================
+    const hiddenPhotoInput = document.getElementById('hiddenPhotoInput');
+    const photoModal = document.getElementById('photoModal');
+    const openGalleryBtn = document.getElementById('openGalleryBtn');
+    const closeGalleryBtn = document.getElementById('closeGalleryBtn');
+    const doneGalleryBtn = document.getElementById('doneGalleryBtn');
+    let activePhotoSlotKey = null;
+
+    function triggerSlotUpload(slotKey) {
+      activePhotoSlotKey = slotKey;
+      setPaused(true);
+      hiddenPhotoInput.value = '';
+      hiddenPhotoInput.click();
+    }
+
+    hiddenPhotoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !activePhotoSlotKey) return;
+
+      const objectUrl = URL.createObjectURL(file);
+
+      // Ustawienie zdjęcia na właściwym slajdzie
+      const imgEl = document.getElementById(`img-${activePhotoSlotKey}`);
+      const placeholderEl = document.getElementById(`placeholder-${activePhotoSlotKey}`);
+      const changeBtn = document.getElementById(`change-${activePhotoSlotKey}`);
+      const slotContainer = document.querySelector(`[data-photo-key="${activePhotoSlotKey}"]`);
+
+      if (imgEl) {
+        imgEl.src = objectUrl;
+        imgEl.classList.remove('hidden');
+      }
+      if (placeholderEl) placeholderEl.classList.add('hidden');
+      if (changeBtn) changeBtn.classList.remove('hidden');
+      if (slotContainer) slotContainer.classList.add('has-photo');
+
+      // Aktualizacja miniaturki w modalu galerii
+      const thumbEl = document.getElementById(`thumb-${activePhotoSlotKey}`);
+      const iconEl = document.getElementById(`icon-${activePhotoSlotKey}`);
+      if (thumbEl) {
+        thumbEl.src = objectUrl;
+        thumbEl.classList.remove('hidden');
+      }
+      if (iconEl) iconEl.classList.add('hidden');
+
+      showToast('Dodano zdjęcie do slajdu!');
+    });
+
+    openGalleryBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPaused(true);
+      photoModal.classList.remove('hidden');
+    });
+
+    function closePhotoModal() {
+      photoModal.classList.add('hidden');
+      setPaused(false);
+    }
+
+    closeGalleryBtn.addEventListener('click', closePhotoModal);
+    doneGalleryBtn.addEventListener('click', closePhotoModal);
+
+    // =========================================================
+    // 7. KOPIOWANIE PODSUMOWANIA I TOAST
+    // =========================================================
+    function showToast(text) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function copyStatsText() {
+      const summaryText =
+        `🌍 Mój Travel Wrapped 2026:\n` +
+        `📅 80 dni poza domem (prawie 22% roku!)\n` +
+        `🗺️ 6 krajów: Polska, Włochy, Grecja, Bułgaria, Bośnia i Hercegowina, Chorwacja\n` +
+        `📏 Łącznie 23 088 km (w tym 365 km pieszo na pielgrzymkach!)\n` +
+        `⏱️ 264,9 h w drodze: Pieszo 85,0 h | Bus 66,2 h | Pociąg 58,7 h | Auto 37,2 h | Samolot 17,8 h\n` +
+        `🧭 Typ podróżnika: Niezmordowany Odkrywca`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = summaryText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const label = document.getElementById('copyBtnLabel');
+      label.textContent = 'Skopiowano!';
+      showToast('Skopiowano podsumowanie do schowka!');
+      setTimeout(() => {
+        label.textContent = 'Kopiuj wynik';
+      }, 2500);
+    }
+
+    // Start aplikacji
+    buildMiniCalendar();
+    renderChart('time', false);
+    goToSlide(0);
+    rafId = requestAnimationFrame(updateLoop);
+  </script>
+</body>
+</html>
